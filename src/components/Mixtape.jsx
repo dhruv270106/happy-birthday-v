@@ -5,7 +5,7 @@ const dir = import.meta.env.BASE_URL + 'assets/music/';
 const tracks = [
   ['Tu Chaand Meri Raaton Ka', 222],
   ['Har Janam Tujhe Hi Chunu', 228],
-  ['Meri Pyaari Si Wifey', 246],
+  ['Kuch Yun Hua Ishq Tera', 400.944],
 ].map(([name, length]) => ({name, length, src: dir + name + '.mp3', art: dir + name + '.jpg'}));
 
 const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
