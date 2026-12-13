@@ -374,7 +374,7 @@ function Teddy({ chapter, open, pointer, petCount }) {
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
     const isHug = chapter === 3 && open;
-    const isFinale = chapter === 14;
+    const isFinale = chapter === 15;
     const isIntro = chapter === 0;
 
     if (petBurstRef.current > 0) {
@@ -562,7 +562,7 @@ function Teddy({ chapter, open, pointer, petCount }) {
         ))}
 
         {/* Birthday Party Hat in Finale */}
-        {chapter === 14 && (
+        {chapter === 15 && (
           <group position={[0.04, 0.88, 0.02]} rotation={[0.05, 0, -0.08]}>
             <mesh castShadow>
               <coneGeometry args={[0.32, 0.72, 28]} />

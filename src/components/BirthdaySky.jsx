@@ -3,8 +3,8 @@ import React, { useMemo } from 'react';
 const BUNTING_COLORS = ['#82bcf5', '#b8deff', '#f5fbff', '#9aaef0', '#d6ebff'];
 
 export default function BirthdaySky({ chapter }) {
-  const isNight = chapter === 13 || chapter === 14;
-  const isFinale = chapter === 14;
+  const isNight = chapter >= 13;
+  const isFinale = chapter === 15;
 
   const bokehOrbs = useMemo(
     () =>

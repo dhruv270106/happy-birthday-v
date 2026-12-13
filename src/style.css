@@ -190,7 +190,7 @@ button:focus-visible {
 
 .story-bars {
   display: grid;
-  grid-template-columns: repeat(15, 1fr);
+  grid-template-columns: repeat(16, 1fr);
   gap: 5px;
   margin-bottom: 10px;
 }
@@ -1019,6 +1019,7 @@ h1 {
 }
 
 .floating-heart-btn {
+  touch-action: manipulation;
   position: absolute;
   border: 0;
   background: none;

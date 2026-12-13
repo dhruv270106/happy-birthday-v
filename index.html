@@ -4,7 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#d6ebff" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>For My Beautiful Wifey ♡</title>
+    <script>
+      // Start the original melody before the fonts and 3D bundle finish loading.
+      const melody = new Audio('./assets/music/melody.wav');
+      melody.loop = true;
+      melody.volume = 0.35;
+      melody.muted = false;
+      function tryMusic() {
+        if (melody.paused) melody.play().catch(() => {});
+      }
+      const gestures = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+      gestures.forEach(type => window.addEventListener(type, tryMusic, true));
+      window.birthdayMelody = {
+        audio: melody,
+        handoff() {
+          gestures.forEach(type => window.removeEventListener(type, tryMusic, true));
+        }
+      };
+      tryMusic();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

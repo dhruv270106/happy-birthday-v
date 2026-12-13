@@ -12,6 +12,7 @@ export const CHAPTER_TITLES = [
   'Make a birthday wish',
   'A letter from my heart',
   'My promises to you',
+  'Our little mixtape',
   'Wish upon a star',
   'Happy 20th Birthday, Wifey!',
 ];

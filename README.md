@@ -1,4 +1,19 @@
-# My Little Blue Wonderland
-Run npm install then npm run dev. Build with npm run build; deploy dist. All 15 chapters are in src/main.jsx. Edit src/letter.txt for the original letter. Add/remove/reorder photos in public/assets/photos.json and public/assets/images. Music is public/assets/music/melody.wav. Procedural teddy and cake in src/Scene.jsx. Candle blowing is a button, cake cutting is a swipe/button with a tilt animation, not mesh slicing. Roses use emoji; chocolate and envelope are stylized controls. No external model. Browser/build testing not completed.
+# Blue Wonderland · 16 chapters
 
-Birthday scenery: src/BirthdaySky.jsx and final CSS section control animated bunting, balloons, gifts, hearts, stars, clouds, cake and confetti. Reduced-motion support included.
+Use a current Node.js LTS installation. In the folder containing package.json run npm ci and npm run dev to preview. Run npm run build for a production build.
+
+## Publish to Vercel
+
+Run these commands in this folder.
+
+    npx vercel login
+    npx vercel --prod
+
+Select your account and link the existing birthday project if you have one. Otherwise create a new project. Use ./ for the root and Vite defaults (npm run build, dist). The CLI prints the deployment URL. Keep credentials private. A public site exposes the photos, letter and MP3 downloads to visitors. The noindex tag is not access control.
+
+## Editing
+
+- Chapter titles are in src/data/chapters.js. Navigation and background music are in src/main.jsx.
+- Chapter 14 uses src/components/Mixtape.jsx and mixtape.css. Each title matches an MP3 and JPG in public/assets/music. The background loop is melody.wav.
+- Browsers may require a tap to begin audible playback. Song playback pauses the loop until the song ends or the visitor leaves the mixtape.
+- Edit src/letter.txt and public/assets/photos.json for the letter and gallery. Photos are in public/assets/images.

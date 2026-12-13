@@ -1,0 +1,33 @@
+.story-card.album .card-body{overflow-y:auto;justify-content:flex-start;scrollbar-width:thin}
+.album .mix{width:min(100%,500px);margin:auto;flex:none;display:grid;justify-items:center;gap:clamp(4px,1dvh,12px);padding:6px 0;color:#eef6ff}
+.sleeve{--size:clamp(88px,calc(100dvh - 575px),222px);position:relative;height:var(--size);width:calc(var(--size)*1.46);isolation:isolate}
+.sleeve:before{content:'✦';position:absolute;left:-13%;top:10%;font-size:22px;color:#f5d9a6;text-shadow:0 0 14px gold}
+.sleeve:after{content:'✧';position:absolute;right:-8%;bottom:10%;font-size:30px;color:#bddfff}
+.cover,.vinyl{position:absolute;top:0;height:100%;aspect-ratio:1;box-shadow:0 10px 24px #040d2266}
+.cover{left:0;border-radius:6%;transform:rotate(-4deg);border:1px solid #ffffff59}
+.vinyl{right:0;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(#adc6f21c 0 1px,transparent 1px 3px),repeating-conic-gradient(#080e21,#45577c 35deg,#0c1329 70deg,#050914 180deg);border:2px solid #0b1328;animation:recordSpin 10s linear infinite paused}
+.vinyl img{width:39%;border:3px solid #cfe2ff;border-radius:50%}
+.vinyl:after{content:'';position:absolute;width:6%;height:6%;border-radius:50%;background:#122340;border:1px solid white}
+.spinning .vinyl{animation-play-state:running}
+@keyframes recordSpin{to{transform:rotate(360deg)}}
+.track-name{font:600 clamp(19px,4.7vw,28px)/1.1 var(--font-display);margin-top:8px}
+.timeline,.transport,.mix button,.mix a,.tracklist>div{display:flex;align-items:center}
+.timeline{width:88%;gap:12px;font-size:11px;font-variant-numeric:tabular-nums;color:#c8ddff}
+.timeline input{cursor:pointer;flex:1;min-width:0;height:22px;margin:0;appearance:none;background:linear-gradient(to right,#ffe3b0 var(--progress),#ffffff40 var(--progress)) center/100% 4px no-repeat}
+.timeline input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#ffe7c1;border-radius:50%}
+.transport{gap:15px}
+.mix button,.mix a{justify-content:center;min-height:44px;min-width:44px;border:0;background:none;color:inherit;padding:0;text-decoration:none}
+.mix .listen{background:#ffdfae;color:#172946;width:50px;height:50px;border-radius:50%;box-shadow:0 0 22px #fcca823b}
+.mix :is(button,a):hover{filter:brightness(1.15);text-shadow:0 0 8px #fff8}
+.tracklist{width:100%;margin-top:4px;display:grid;gap:4px}
+.tracklist>div{border-radius:13px;background:#06183652;border:1px solid transparent;padding:2px 8px;gap:8px}
+.tracklist .selected{border-color:#abd5ff80;background:#84b7ff2b}
+.tracklist button{flex:1;gap:9px;text-align:left;font-size:clamp(12px,2.8vw,14px);font-weight:600}
+.tracklist button span{flex:1}
+.tracklist button svg{width:14px}
+.tracklist img{width:34px;border-radius:7px}
+.tracklist a{color:#ffdfa9;font-size:11px;gap:4px;padding:0 4px}
+.tracklist a svg{width:18px}
+@media(max-width:460px){.tracklist a{flex-direction:column;gap:0;font-size:10px}.tracklist>div{gap:3px;padding:2px 4px}.tracklist button{gap:6px}}
+@media(max-height:710px){.album .mix{gap:3px}.sleeve{--size:76px}.mix .listen{height:44px;width:44px}.album h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}}

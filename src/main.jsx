@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
-import { Howl } from 'howler';
+import Mixtape from './components/Mixtape';
 
 import Scene from './components/Scene';
 import BirthdaySky from './components/BirthdaySky';
@@ -51,10 +51,26 @@ function App() {
   const [photos, setPhotos] = useState([]);
   const [error, setError] = useState(false);
   const [zoomIdx, setZoomIdx] = useState(null);
-  const [music, setMusic] = useState(false);
+  const [music, setMusic] = useState(() => window.birthdayMelody?.audio.paused === false);
   const [caught, setCaught] = useState([]);
 
   const audio = useRef(null);
+  const enabled = useRef(true);
+  const songActive = useRef(false);
+  const [listening, setListening] = useState(false);
+
+  function startBackground(event) {
+    if (event?.target?.closest?.(".music-btn")) return;
+    if (enabled.current && !songActive.current && audio.current?.paused)
+      audio.current.play().catch(() => setMusic(false));
+  }
+
+  function selectSong(active) {
+    songActive.current = active;
+    setListening(active);
+    if (active) audio.current.pause();
+    else startBackground();
+  }
   const particles = useRef(null);
   const swipeStart = useRef(null);
 
@@ -67,7 +83,21 @@ function App() {
       .then(setPhotos)
       .catch(() => setError(true));
 
-    return () => audio.current?.unload();
+    window.birthdayMelody?.handoff();
+    const bg = audio.current = window.birthdayMelody?.audio ?? new Audio(base + 'assets/music/melody.wav');
+    setMusic(!bg.paused);
+    bg.loop = true;
+    bg.volume = 0.35;
+    bg.onplaying = () => setMusic(true);
+    bg.onpause = () => setMusic(false);
+    startBackground();
+    const events = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'];
+    events.forEach(name => window.addEventListener(name, startBackground, true));
+    return () => {
+      events.forEach(name => window.removeEventListener(name, startBackground, true));
+      bg.onplaying = bg.onpause = null;
+      bg.pause();
+    };
   }, []);
 
   useEffect(() => {
@@ -111,7 +141,7 @@ function App() {
     setCaught([]);
     setZoomIdx(null);
     if (n === 0) setDecor([]);
-    if (n === 14) {
+    if (n === 15) {
       setTimeout(() => {
         burst();
         playSparkleChord();
@@ -120,23 +150,15 @@ function App() {
   }
 
   function toggleMusic() {
-    if (!audio.current) {
-      audio.current = new Howl({
-        src: [base + 'assets/music/melody.wav'],
-        loop: true,
-        volume: 0.35,
-        onplayerror: () => setMusic(false),
-      });
-    }
-    if (music) audio.current.pause();
-    else audio.current.play();
-    setMusic(!music);
+    enabled.current = audio.current.paused;
+    if (enabled.current) startBackground();
+    else audio.current.pause();
   }
 
   const reveal = () => {
     setOpen(true);
     burst();
-    if (i === 1 || i === 10 || i === 13) playWhoosh();
+    if (i === 1 || i === 10 || i === 14) playWhoosh();
     else playSparkleChord();
   };
 
@@ -148,19 +170,20 @@ function App() {
     count >= 5,
     open,
     count >= LOVE_NOTES.length,
-    caught.length >= 10,
+    count >= 10,
     true,
     decor.length > 0,
     cut,
     open,
     caught.length === PROMISES.length,
+    true,
     open,
     true,
   ][i];
 
-  const show3D = i === 0 || i === 3 || i === 4 || i === 9 || i === 10 || i === 14;
+  const show3D = i === 0 || i === 3 || i === 4 || i === 9 || i === 10 || i === 15;
   const sceneKind = i === 9 || i === 10 ? 'cake' : i === 4 ? 'rose' : 'teddy';
-  const isNight = i === 13 || i === 14;
+  const isNight = i >= 13;
 
   return (
     <div className={`story-shell ${isNight ? 'is-night-ui' : ''}`}>
@@ -192,17 +215,17 @@ function App() {
           <div className="brand-pill">
             <span className="brand-dot" />
             <span>HUBBY ♡ WIFEY</span>
-            <span className="chapter-count">{String(i + 1).padStart(2, '0')} / 15</span>
+            <span className="chapter-count">{String(i + 1).padStart(2, '0')} / {CHAPTER_TITLES.length}</span>
           </div>
 
-          <button type="button" className={`music-btn ${music ? 'is-playing' : ''}`} onClick={toggleMusic}>
+          {listening ? <span className="music-btn">♫ Mixtape</span> : <button type="button" className={`music-btn ${music ? 'is-playing' : ''}`} onClick={toggleMusic}>
             <span className="eq" aria-hidden="true">
               <i />
               <i />
               <i />
             </span>
-            <span>{music ? 'Music on' : 'Music off'}</span>
-          </button>
+            <span>{music ? 'Music on' : enabled.current ? 'Tap for music' : 'Music off'}</span>
+          </button>}
         </div>
       </header>
 
@@ -210,14 +233,14 @@ function App() {
         <AnimatePresence mode="wait">
           <motion.section
             key={i}
-            className="story-card"
+            className={i === 13 ? 'story-card album' : 'story-card'}
             initial={{ opacity: 0, y: 18, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.985 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="card-head">
-              <div className="eyebrow">MY LITTLE BLUE WONDERLAND</div>
+              <div className="eyebrow">{i === 13 ? 'FOR VAISHU  ♡  FROM DHRUV' : 'MY LITTLE BLUE WONDERLAND'}</div>
               <h1>{CHAPTER_TITLES[i]}</h1>
             </div>
 
@@ -320,15 +343,13 @@ function App() {
 
               {i === 7 && (
                 <HeartCatchGame
-                  caught={caught}
-                  onCatch={(idx) => {
-                    if (!caught.includes(idx)) {
-                      const next = [...caught, idx];
-                      setCaught(next);
-                      playChime(520 + next.length * 42, 0.35, 0.045);
-                      if (next.length === 10) playSparkleChord();
-                      burst();
-                    }
+                  count={count}
+                  onCatch={() => {
+                    if (count >= 10) return;
+                    setCount(previous => Math.min(10, previous + 1));
+                    playChime(520 + (count + 1) * 42, 0.35, 0.045);
+                    if (count === 9) playSparkleChord();
+                    burst();
                   }}
                 />
               )}
@@ -422,9 +443,10 @@ function App() {
                 />
               )}
 
-              {i === 13 && <ShootingStarStage open={open} onWish={reveal} />}
+              {i === 13 && <Mixtape selectSong={selectSong} />}
+              {i === 14 && <ShootingStarStage open={open} onWish={reveal} />}
 
-              {i === 14 && (
+              {i === 15 && (
                 <div className="slide-panel finale-panel">
                   <div className="milestone-badge">14 December 2026 · Five Years of Us</div>
                   <p className="slide-copy">
@@ -448,8 +470,8 @@ function App() {
               <button type="button" className="nav-back" disabled={!i} onClick={() => go(i - 1)}>
                 ← Back
               </button>
-              <button type="button" className="nav-next" disabled={!done} onClick={() => go((i + 1) % 15)}>
-                {i === 14 ? 'Relive our story' : i === 0 ? 'Begin your surprise' : 'Next surprise'} ♡
+              <button type="button" className="nav-next" disabled={!done} onClick={() => go((i + 1) % CHAPTER_TITLES.length)}>
+                {i === 15 ? 'Relive our story' : i === 0 ? 'Begin your surprise' : 'Next surprise'} ♡
               </button>
             </div>
           </motion.section>

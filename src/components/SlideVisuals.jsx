@@ -229,22 +229,21 @@ export function LoveJar({ notes, count, onPick }) {
 }
 
 /* 5. Floating Crystal Hearts Mini-Game (Chapter 7) */
-export function HeartCatchGame({ caught, onCatch }) {
-  const done = caught.length >= 10;
+export function HeartCatchGame({ count, onCatch }) {
+  const done = count >= 10;
   return (
     <div className="heart-game-wrap">
       <div className="heart-meter">
-        <span>Hearts caught</span>
-        <strong>{caught.length} / 10</strong>
+        <span>Tap any heart, even the same one!</span>
+        <strong aria-live="polite" style={{whiteSpace:"nowrap"}}>{count} / 10</strong>
       </div>
       <div className="game-arena">
         {Array.from({ length: 10 }, (_, idx) => {
-          const isCaught = caught.includes(idx);
           const left = 7 + (idx % 5) * 19;
           const top = 16 + Math.floor(idx / 5) * 44;
           return (
             <AnimatePresence key={idx}>
-              {!isCaught && (
+              {!done && (
                 <motion.button
                   type="button"
                   className="floating-heart-btn"
@@ -257,7 +256,8 @@ export function HeartCatchGame({ caught, onCatch }) {
                   transition={{ repeat: Infinity, duration: 2.1 + idx * 0.14, ease: 'easeInOut' }}
                   exit={{ scale: 1.8, opacity: 0 }}
                   whileTap={{ scale: 0.7 }}
-                  onClick={() => onCatch(idx)}
+                  disabled={done}
+                  onClick={onCatch}
                   aria-label={`Catch heart ${idx + 1}`}
                 >
                   <svg viewBox="0 0 32 30" className="heart-svg">
